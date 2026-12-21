@@ -1,0 +1,105 @@
+/* Don Arturo, opción presentación. Parte del primer boceto: negro, dorado y crema, Playfair e Inter. */
+@font-face { font-family: "Inter"; font-weight: 400 600; font-display: swap; src: url(../fuentes/inter-latin.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 500 700; font-display: swap; src: url(../fuentes/playfair-latin.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500; font-display: swap; src: url(../fuentes/playfair-italic-latin.woff2) format("woff2"); }
+
+:root {
+  --fondo: #0f0d0b; --crema: #f3ebdd; --suave: #c9bba5; --dorado: #d9b778; --linea: #4a3e31;
+  --titulos: "Playfair Display", Georgia, serif;
+  --margen: clamp(1.25rem, 5vw, 5.5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--crema); font: 400 1.125rem/1.55 Inter, system-ui, sans-serif; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2, h3, .nombre { font-family: var(--titulos); font-weight: 700; line-height: 1.02; letter-spacing: -.015em; }
+h2 { font-size: clamp(2.7rem, 6.2vw, 5.8rem); text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--dorado); outline-offset: 4px; }
+.bajada { color: var(--dorado); font: italic 500 clamp(1.5rem, 2.4vw, 2.2rem)/1.2 var(--titulos); }
+.falta { display: inline-block; padding: .15em .6em; border: 1px dashed currentColor; font: 400 .95rem/1.4 Inter, sans-serif; }
+.saltar { position: absolute; left: 1rem; top: -6rem; z-index: 9; padding: .8rem 1.2rem; background: var(--crema); color: var(--fondo); }
+.saltar:focus { top: 1rem; }
+
+.boton { display: inline-block; padding: .95rem 1.6rem; border: 1px solid var(--dorado); border-radius: 3px; background: var(--dorado); color: var(--fondo); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .15s; }
+.boton:hover { background: var(--crema); }
+.boton-borde { background: rgb(15 13 11 / .6); color: var(--crema); }
+.boton-borde:hover { color: var(--fondo); }
+
+.encabezado { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: baseline; justify-content: space-between; padding: 1.6rem var(--margen); }
+.nombre { font-size: 1.9rem; text-decoration: none; }
+nav { display: flex; gap: 2.2rem; }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--dorado); }
+
+/* Portada: la foto ocupa la derecha y se funde con el fondo, así el texto no la tapa */
+.portada { position: relative; display: flex; align-items: center; min-height: max(36rem, min(100svh, 62vw)); overflow: hidden; }
+.portada img { position: absolute; right: 0; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: 52% 60%; }
+.portada picture::after { content: ""; position: absolute; inset: 0 0 0 31.9%; background: linear-gradient(90deg, var(--fondo), rgb(15 13 11 / .55) 22%, transparent 45%), linear-gradient(0deg, var(--fondo), transparent 22%); }
+.portada-texto { position: relative; z-index: 1; padding: 6rem var(--margen) 3rem; }
+h1 { margin: .1em 0 .22em -.04em; font-size: clamp(3.6rem, 8.6vw, 10.5rem); }
+.portada-texto > p:not(.bajada) { max-width: 27ch; font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
+.botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+
+/* El mostrador: tres fotos de distinto tamaño */
+.mostrador { display: grid; grid-template-columns: 7fr 3fr 4fr; gap: clamp(2.5rem, 4vw, 4rem) clamp(1.2rem, 3vw, 3rem); padding: clamp(4rem, 9vw, 8rem) var(--margen); background: var(--crema); color: #1a1612; }
+.mostrador-titulo { grid-column: 2 / 4; align-self: end; }
+.mostrador-titulo p { max-width: 38ch; margin-top: 1.4rem; font-size: 1.25rem; }
+.f-crudo { grid-column: 1; grid-row: 1 / 4; display: flex; flex-direction: column; }
+.f-crudo img { flex: 1; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; }
+.f-quesos { grid-column: 2 / 4; }
+.f-quesos img { aspect-ratio: 4 / 3; object-fit: cover; }
+.f-esp { grid-column: 2 / 4; display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 3rem); }
+.f-esp img { width: 38%; max-width: 16rem; }
+.mostrador h3 { margin-top: 1.1rem; font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.mostrador figcaption p { margin-top: .4rem; }
+.f-esp h3 { margin-top: 0; font-size: clamp(1.45rem, 2.6vw, 2.5rem); }
+.f-esp figcaption { min-width: 0; }
+
+/* Picadas: los nombres, como una carta */
+.picadas { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2.5rem, 7vw, 7rem); padding: clamp(4rem, 9vw, 8rem) var(--margen); }
+.picadas-titulo img { max-width: 27rem; margin-top: 2.4rem; }
+.picadas h2 { margin-top: .15em; font-size: clamp(2.7rem, 5vw, 4.8rem); }
+.picadas li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0 1.35rem; border-bottom: 1px solid var(--linea); }
+.picadas li:first-child { padding-top: 0; }
+.picadas li h3 { font-size: clamp(2.1rem, 4.4vw, 4.2rem); }
+.picadas li .falta { color: var(--suave); white-space: nowrap; }
+.picadas .boton { margin-top: 2.2rem; }
+
+/* Visitanos: el mapa manda */
+.visitanos { display: grid; grid-template-columns: minmax(22rem, 2fr) 3fr; background: var(--dorado); color: #1a1612; }
+.visitanos-datos { padding: clamp(3.5rem, 7vw, 6.5rem) var(--margen); }
+.visitanos address { margin: 1.4rem 0 2rem; font-style: normal; font-size: 1.4rem; font-weight: 600; line-height: 1.4; }
+.visitanos dt { font-weight: 600; }
+.visitanos dd { margin-bottom: 1.1rem; }
+.visitanos .boton { margin-top: .8rem; border-color: var(--fondo); background: var(--fondo); color: var(--crema); }
+.visitanos .boton:hover { background: #3a2c18; }
+.visitanos :focus-visible, .mostrador :focus-visible { outline-color: var(--fondo); }
+.visitanos iframe { display: block; width: 100%; height: 100%; min-height: 36rem; border: 0; background: #e6ddcb; }
+
+footer { padding: 2rem var(--margen); color: var(--suave); }
+.barra { display: none; }
+
+@media (max-width: 860px) {
+  nav { display: none; }
+  .encabezado { padding-top: 1.1rem; }
+  .portada { display: block; min-height: 0; }
+  .portada picture { display: block; position: relative; padding-top: 3.6rem; }
+  .portada img { position: static; width: 100%; height: 44svh; object-position: 50% 50%; }
+  .portada picture::after { inset: auto 0 0; height: 45%; background: linear-gradient(0deg, var(--fondo), transparent); }
+  .portada-texto { margin-top: -2.2rem; padding: 0 var(--margen) 2.5rem; }
+  h1 { font-size: clamp(3rem, 16.5vw, 8rem); }
+  .portada .botones { display: none; }
+  .mostrador, .picadas, .visitanos { grid-template-columns: minmax(0, 1fr); }
+  .mostrador > * { grid-column: 1; grid-row: auto; }
+  .mostrador-titulo { grid-row: 1; }
+  .f-crudo img { flex: none; }
+  .visitanos iframe { min-height: 24rem; }
+  footer { padding-bottom: 6.5rem; }
+  .barra { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--fondo); }
+  .barra a { padding: 1.1rem .5rem; background: var(--dorado); color: var(--fondo); font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; }
+  .barra a:first-child { background: var(--crema); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
